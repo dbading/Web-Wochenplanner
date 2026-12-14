@@ -289,7 +289,6 @@ if (ansichtKnopf) {
   });
 
   // Kalenderwochen nach ISO: Montag ist der erste Tag der Woche.
-  const bisherigeWoche = "2026-W45";
   function wochenMontag(jahr, woche) {
     const vierterJanuar = new Date(Date.UTC(jahr, 0, 4));
     const tag = vierterJanuar.getUTCDay() || 7;
@@ -299,13 +298,16 @@ if (ansichtKnopf) {
   function wochenAnzahl(jahr) {
     return Math.round((wochenMontag(jahr + 1, 1) - wochenMontag(jahr, 1)) / 604800000);
   }
-  const seitenUrl = new URL(window.location.href);
-  const angefragt = /^(\d{4})-W(\d{2})$/.exec(gewuenschteWoche || seitenUrl.searchParams.get("woche") || bisherigeWoche);
-  let jahr = angefragt ? Number(angefragt[1]) : 2026;
-  let woche = angefragt ? Number(angefragt[2]) : 45;
-  if (jahr < 1900 || jahr > 9998 || woche < 1 || woche > wochenAnzahl(jahr)) {
-    jahr = 2026;
-    woche = 45;
+  const angefragt = /^(\d{4})-W(\d{2})$/.exec(gewuenschteWoche || "");
+  let jahr = Number(angefragt?.[1]);
+  let woche = Number(angefragt?.[2]);
+  if (!angefragt || jahr < 1900 || jahr > 9998 || woche < 1 || woche > wochenAnzahl(jahr)) {
+    // Lokales Datum ohne Zeitumstellung rechnen. Der Donnerstag bestimmt das ISO-Jahr.
+    const heute = new Date();
+    const donnerstag = new Date(Date.UTC(heute.getFullYear(), heute.getMonth(), heute.getDate()));
+    donnerstag.setUTCDate(donnerstag.getUTCDate() + 4 - (donnerstag.getUTCDay() || 7));
+    jahr = donnerstag.getUTCFullYear();
+    woche = 1 + Math.floor((donnerstag - wochenMontag(jahr, 1)) / 604800000);
   }
   const wochenId = jahr + "-W" + String(woche).padStart(2, "0");
   const jahrAuswahl = document.getElementById("kalenderjahr");
