@@ -1,0 +1,19 @@
+{
+  "name": "web-wochenplanner",
+  "private": true,
+  "engines": { "node": ">=24.2.0" },
+  "scripts": {
+    "dev": "node tools/dev.mjs",
+    "test": "node --test",
+    "check": "node --check script.js && node --check tools/dev.mjs && node --test",
+    "lint": "eslint script.js tools tests",
+    "format:check": "prettier --check tools tests eslint.config.mjs package.json",
+    "format": "prettier --write tools tests eslint.config.mjs package.json"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "eslint": "^10.0.0",
+    "globals": "^17.0.0",
+    "prettier": "^3.6.0"
+  }
+}
