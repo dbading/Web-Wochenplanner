@@ -22,7 +22,18 @@ Verbindungseinstellungen per CSS aus. Dieser Schutz gilt nur über den
 Vorschauserver. Keine Tokens eingeben. Änderungen im Tab gehen beim Neuladen
 verloren. Eine heruntergeladene HTML-Datei separat aufbewahren.
 
-## Werkzeuge für Codequalität
+## Ideen für später
+
+Für die lokale Vorschau und das Veröffentlichen des Branches ist keiner
+dieser Schritte erforderlich. Die vier vorhandenen Tests laufen nur auf Abruf.
+
+- [ ] ESLint und Prettier installieren und ausprobieren.
+- [ ] VS Code bei Bedarf für dieses Projekt konfigurieren.
+- [ ] Weitere Tests schreiben, etwa für den Wechsel der Kalenderwoche.
+- [ ] Mit Playwright die Bedienung im Browser testen.
+- [ ] Mit GitHub Actions die Tests bei jedem Push ausführen.
+
+### Optionale Einrichtung von ESLint und Prettier
 
 Einmal mit Internetzugang `npm install` ausführen und die erzeugte
 package-lock.json zusammen mit dem Setup versionieren. Danach bei einer
